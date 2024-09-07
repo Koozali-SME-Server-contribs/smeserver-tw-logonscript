@@ -1,0 +1,107 @@
+#!/usr/bin/perl -wT
+
+# vim: ft=xml ts=4 sw=4 et:
+#----------------------------------------------------------------------
+# heading     : Collaboration
+# description : I-bay letters
+# navigation  : 2000 2500
+# 
+# Copyright (c) 2001 Mitel Networks Corporation 
+# 		
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 2 of the License, or
+# (at your option) any later version.
+# 		
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+# 		
+# You should have received a copy of the GNU General Public License
+# along with this program; if not, write to the Free Software
+# Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307  USA
+# 
+# Technical support for this program is available from e-smith, inc.
+# Please visit our web site www.e-smith.com for details.
+#----------------------------------------------------------------------
+
+use strict;
+use esmith::FormMagick::Panel::ibayletters;
+
+my $f = esmith::FormMagick::Panel::ibayletters->new();
+$f->display();
+=pod
+
+=head1 NAME
+
+ibay-letters -- assign letters to ibays
+
+=head2 DESCRIPTION
+
+This screen allows the administrator to manage associations between i-bays and windows drive mapping letters
+
+=begin testing
+
+use esmith::FormMagick::Tester;
+use esmith::TestUtils;
+use esmith::TestUtils;
+use esmith::ConfigDB;
+use esmith::AccountsDB;
+
+my $panel = $Original_File;
+my $ua = esmith::FormMagick::Tester->new();
+
+my $c = esmith::ConfigDB->open();
+my $a = esmith::AccountsDB->open();
+
+is  (mode($panel), '4750',              "Check permissions on script");
+ok  ($ua->get_panel($panel),            "ABOUT TO RUN L10N TESTS");
+is  ($ua->{status}, 200,                "200 OK");
+#like($ua->{content}, qr/FORM_TITLE/,    "Saw untranslated form title");
+ok  ($ua->set_language("en"),           "Set language to English");
+ok  ($ua->get_panel($panel),            "Get panel");
+is  ($ua->{status}, 200,                "200 OK");
+like($ua->{content}, qr/Information bays/, "Saw translated form title");
+
+ok  ($ua->get_panel($panel),            "ABOUT TO TEST CREATING IBAY");
+ok  ($ua->follow("Click here"),         "Follow 'create ibay' link");
+is  ($ua->{status}, 200,                "200 OK");
+like($ua->{content}, qr/Create a new information bay/,   "Saw page title");
+like($ua->{content}, qr/Brief description/,    "Saw description field");
+like($ua->{content}, qr/Group/,                "Saw group field");
+like($ua->{content}, qr/User access via file/, "Saw user access field");
+like($ua->{content}, qr/Public access via/,    "Saw Public access field");
+like($ua->{content}, qr/Add/,                  "Saw add button");
+
+SKIP: {
+
+    skip 10, "Unsafe!" unless destruction_ok();
+
+    ok  ($ua->follow("Click here"),         "ACTUALLY ADDING A NETWORK");
+    $ua->field();
+    $ua->click("Add");
+    like($ua->{content}, qr/Successfully added ibay/,  "Saw success message");
+
+    ok  ($ua->follow("Remove"),         "REMOVING NETWORK");
+    like($ua->{content}, qr/Are you sure/,  "Saw confirmation message");
+    $ua->click("Remove");
+    like($ua->{content}, qr/Successfully deleted/,  "Saw success message");
+
+}
+
+
+=cut
+
+__DATA__
+<form title="I-bay letters" header="/etc/e-smith/web/common/head.tmpl" footer="/etc/e-smith/web/common/foot.tmpl">
+    <page name="First" pre-event="print_status_message()" post-event="save_info()">
+        <description>FIRST_PAGE_DESCRIPTION</description>
+        <subroutine src="print_ibay_table()" />
+        <subroutine src="print_group_table()" />
+    </page>
+    <page name="CustomBatchGroup" post-event="save_info()"> 
+        <description>EDIT_GROUP_BATCH_FILES</description>
+        <subroutine src="get_batch_contents()" />
+    </page>
+</form>

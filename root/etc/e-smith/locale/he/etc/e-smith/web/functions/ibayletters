@@ -1,0 +1,79 @@
+<lexicon lang="he">
+
+    <entry>
+        <base>FIRST_PAGE_TITLE</base>
+        <trans>I-bay letters</trans>
+    </entry>
+    <entry>
+        <base>FIRST_PAGE_DESCRIPTION</base>
+        <trans>Allows the association between I-bays and windows drive mapping letters</trans>
+    </entry>
+	<entry>
+		<base>EDIT_GROUP_BATCH_FILES</base>
+		<trans><![CDATA[ Edit Group Custom Batch files<br> If you need you can refer to %USERNAME%, %SERVER%, %COMPUTERNAME% or any other Windows environment variables ]]></trans>
+	</entry>
+    <entry>
+        <base>FIRST_PAGE_DESC</base>
+        <trans><![CDATA[ <p>This page allows you to add or modify drive letters associated with I-bays. If you make changes to the Home Drive you should Save and then run "Reload Workgroup Settings." </p> ]]></trans>
+    </entry>
+
+	<entry>
+		<base>SMB_NEEDS_RESTART_PROCEED</base>
+		<trans>Samba and other services will be restarted. Do you want to proceed?</trans>
+    </entry>
+	<entry>
+		<base>RELOAD_WORKGROUP_SETTINGS</base>
+		<trans>Reload Workgroup Settings</trans>
+	</entry>
+	<entry>
+		<base>WORKGROUP_SETTINGS_MODIFICATION_SUCCESSFULL</base>
+		<trans>Workgroup settings modified successfully</trans>
+	</entry>
+	<entry>
+		<base>BATCH_FILE_SAVED_SUCCESSFULLY</base>
+		<trans>Batch file saved successfully:</trans>
+	</entry>
+	<entry>
+		<base>FILE_DOES_NOT_EXIT_WILL_BE_CREATED</base>
+		<trans>The file does not exist. It will be created:</trans>
+	</entry>
+	<entry>
+		<base>WORKGROUP_SETTINGS_MODIFICATION_UNSUCESSFULL</base>
+		<trans>There was an error while modifying the Workgroup settings</trans>
+	</entry>
+	<entry>
+		<base>DRIVE_LETTER_SELECTED_MORE_THAN_ONCE</base>
+		<trans>You have selected the same drive more than once:</trans>
+	</entry>
+	<entry>
+		<base>DRIVE_LETTERS_SUCCESSFULLY_MODIFIED</base>
+		<trans>Successfully modified drive letters</trans>
+	</entry>
+	<entry>
+		<base>HOME_DRIVE</base>
+		<trans>Home Drive</trans>
+	</entry>
+	<entry>
+		<base>USERS_HOME_DRIVE</base>
+		<trans>Users' home drive</trans>
+	</entry>
+	<entry>
+		<base>NO_IBAYS_DEFINED</base>
+		<trans>No I-bays defined</trans>
+	</entry>
+	<entry>
+		<base>CUSTOM_BATCH_FILE</base>
+		<trans>Custom Batch file</trans>
+	</entry>
+	<entry>
+		<base>DRIVE_LETTER</base>
+		<trans>Drive Letter</trans>
+	</entry>
+	<entry>
+		<base>GROUP_LIST_DESCRIPTION</base>
+		<trans>You can click on the links below to create/edit batch files that will be executed during the logon process when the user belong to the group in question.</trans>
+	</entry>
+
+
+
+</lexicon>
